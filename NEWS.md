@@ -1,4 +1,9 @@
-# ftmbrand (development version)
+# ftmbrand 0.3.1
+
+* Bundles Fira Math 0.3.4 (SIL OFL) for sans-serif equations in Typst PDFs.
+  PDF only: no web copy and no brand.yml entry.
+
+# ftmbrand 0.3.0
 
 * The Quarto extension now ships the `.ttf` fonts, so Typst (PDF) output uses
   the brand fonts. Set the Typst logo per format (see README).

@@ -82,6 +82,10 @@ typography:
   # adobe-fonts/source-sans 3.052R (not the Google v1 API, whose TTFs carry a
   # broken family name), Bebas Neue from Google Fonts, Fira Code from
   # tonsky/FiraCode 6.2.
+  # Fira Math (firamath/firamath 0.3.4, .otf only, Regular only) is for Typst
+  # equations: Source Sans 3 has no OpenType MATH table. PDF-only, so it has
+  # no .woff2 and no entry below; set it with
+  # `#show math.equation: set text(font: "Fira Math")`.
   fonts:
     - family: Source Sans 3
       source: file
