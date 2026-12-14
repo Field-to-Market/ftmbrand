@@ -1,5 +1,8 @@
 # ftmbrand (development version)
 
+* The Quarto extension now ships the `.ttf` fonts, so Typst (PDF) output uses
+  the brand fonts. Set the Typst logo per format (see README).
+
 * Code is now MIT licensed. The Field to Market name and logos are excluded;
   see `TRADEMARKS.md`. The repository is public, so `pak::pak()` and
   `quarto add Field-to-Market/ftmbrand` no longer need a token or local clone.

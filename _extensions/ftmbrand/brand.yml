@@ -71,9 +71,12 @@ typography:
   #
   # Fonts are bundled in fonts/ (all SIL Open Font License, licenses alongside),
   # not pulled from Google, so sites and embed-resources reports render offline
-  # with no external font requests. The web gets .woff2 (about a third the size;
-  # embed-resources inlines fonts once per stylesheet copy); R plots register
-  # the matching .ttf (R/fonts.R). Rebuild the .woff2 from the .ttf with
+  # with no external font requests. The web gets .woff2, listed below (about a
+  # third the size; embed-resources inlines fonts once per stylesheet copy).
+  # Typst PDFs and R plots use the matching .ttf (R/fonts.R): Typst scans this
+  # folder rather than the list, so the .ttf stay unlisted and HTML never sees
+  # them. Typst picks logo.small (favicon.ico, unreadable there); set the PDF
+  # logo per format (see README). Rebuild the .woff2 from the .ttf with
   # tools/build-woff2.py. Quarto's schema takes one fixed weight per file (no
   # variable-font ranges), hence one static file per weight. Sources: Source Sans 3 from
   # adobe-fonts/source-sans 3.052R (not the Google v1 API, whose TTFs carry a

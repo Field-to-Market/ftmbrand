@@ -91,6 +91,21 @@ The extension can't set this itself (Quarto accepts only a plain path there).
 `include-in-header: {text: '<link rel="icon" href="_extensions/ftmbrand/logos/favicon.ico">'}`
 and `embed-resources` inlines it.
 
+**PDF (Typst):** brand fonts work offline out of the box. Set the logo in
+your `_quarto.yml` or the document's front matter (the extension can't):
+
+```yaml
+format:
+  typst:
+    logo: horizontal
+```
+
+Typst takes the brand's `small` logo first, which is the `.ico` favicon and
+can't be read there. It stays the favicon because Quarto websites use `small`
+for theirs. The logo is drawn on every page, top left. `logo: false` doesn't
+remove it in Quarto 1.11: Quarto falls back to the favicon and the render
+fails.
+
 **Custom SCSS on top of the brand:** `$brand-*` variables are available in a
 theme file's `scss:rules` section only; Quarto places a file's
 `scss:defaults` ahead of the brand's, where they're undefined.
