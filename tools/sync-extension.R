@@ -24,16 +24,16 @@ file_copy(path(src, "_brand.yml"), path(dest, "brand.yml"), overwrite = TRUE)
 file_copy("TRADEMARKS.md", path(dest, "TRADEMARKS.md"), overwrite = TRUE)
 
 # Mirror each asset folder: delete then copy, so files removed from
-# inst/brand/ don't linger in the extension. Fonts ship only what the web uses
-# (.woff2 plus licenses); the .ttf files are for R plots and would just add
-# weight to every repo that commits the extension.
-web_files <- list(logos = ".", fonts = "[.](woff2|md)$")
-for (dir in names(web_files)) {
+# inst/brand/ don't linger in the extension. Fonts ship .woff2 (web, listed in
+# brand.yml) and .ttf (Typst, which can't read .woff2 and finds fonts by
+# scanning the folder, so the .ttf need no brand.yml entry), plus licenses.
+mirror <- list(logos = ".", fonts = ".")
+for (dir in names(mirror)) {
   if (dir_exists(path(dest, dir))) {
     dir_delete(path(dest, dir))
   }
   dir_create(path(dest, dir))
-  files <- dir_ls(path(src, dir), regexp = web_files[[dir]])
+  files <- dir_ls(path(src, dir), regexp = mirror[[dir]])
   file_copy(files, path(dest, dir, path_file(files)))
 }
 
