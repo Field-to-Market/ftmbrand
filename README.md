@@ -14,7 +14,7 @@ you it's stale; an installed, versioned package can.
 |---|---|
 | `inst/brand/_brand.yml` | **The source of truth.** Colors, fonts, logos ([brand.yml](https://posit-dev.github.io/brand-yml/) spec) |
 | `inst/brand/logos/` | Official logo files (horizontal, horizontal reverse, vertical, favicon) |
-| `inst/brand/fonts/` | Source Sans 3, Bebas Neue, Fira Code (SIL Open Font License). Served to sites and reports, and registered for plots on load |
+| `inst/brand/fonts/` | Source Sans 3, Bebas Neue, Fira Code, Fira Math (SIL Open Font License). Served to sites and reports, and registered for plots on load; Fira Math is for Typst equations only |
 | `R/` | The R package: theme, scales, palettes, logo helpers. All read `_brand.yml` |
 | `_extensions/ftmbrand/` | Quarto brand extension: a synced copy of `inst/brand/` |
 
@@ -100,6 +100,10 @@ format:
     logo: horizontal
 ```
 
+Equations: Source Sans 3 can't set math in Typst. Point Typst at the bundled
+Fira Math with `font-paths: [_extensions/ftmbrand/fonts]` and add
+`#show math.equation: set text(font: "Fira Math")` to the template.
+
 Typst takes the brand's `small` logo first, which is the `.ico` favicon and
 can't be read there. It stays the favicon because Quarto websites use `small`
 for theirs. The logo is drawn on every page, top left. `logo: false` doesn't
@@ -129,7 +133,8 @@ project needs one.
 ## Changing the brand
 
 1. Edit `inst/brand/_brand.yml` (and logos or fonts in `inst/brand/logos/`,
-   `inst/brand/fonts/`). Fonts are `.ttf` (for R) plus a `.woff2` web copy;
+   `inst/brand/fonts/`). Fonts are `.ttf` (for R) plus a `.woff2` web copy
+   (except Fira Math: `.otf` only, PDF only);
    after adding or replacing a `.ttf`, rebuild the web copies with
    `uv run --no-project --with fonttools --with brotli python tools/build-woff2.py`.
 2. Run `Rscript tools/sync-extension.R` to update the Quarto copy.
